@@ -12,7 +12,7 @@ class TestcontainersConfiguration {
 	@Bean
 	@ServiceConnection
 	fun mariaDbContainer(): MariaDBContainer {
-		return MariaDBContainer(DockerImageName.parse("mariadb:latest"))
+		return MariaDBContainer(DockerImageName.parse("mariadb:12.2"))
 	}
 
 }
