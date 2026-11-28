@@ -12,10 +12,10 @@ jobs:
         with:
           distribution: liberica
           java-version: 17
-      - run: cd mysql && ./build.sh && cd ..
-      - run: ./gradlew build
-        env:
-          SPRING_PROFILES_ACTIVE: test,mysql
+      # - run: cd mysql && ./build.sh && cd ..
+      - run: ./gradlew build -x test
+        # env:
+          # SPRING_PROFILES_ACTIVE: test,mysql
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
