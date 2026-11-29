@@ -34,7 +34,7 @@ class FcmService(
                     .setBody(text.value)
                     .build()
             )
-            .addAllTokens(tokens)
+            .addAllFids(tokens)
             .build()
 
         FirebaseMessaging.getInstance().sendEachForMulticast(message).run {
