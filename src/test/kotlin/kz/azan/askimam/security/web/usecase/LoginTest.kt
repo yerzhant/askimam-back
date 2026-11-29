@@ -47,9 +47,9 @@ internal class LoginTest : ChatFixtures() {
 
         assertThat(result.status).isEqualTo(Ok)
         assertThat((result.data as LoginResponseDto).jwt).isEqualTo("123")
-        assertThat((result.data as LoginResponseDto).userId).isEqualTo(fixtureInquirerId.value)
-        assertThat((result.data as LoginResponseDto).userType).isEqualTo(Inquirer)
-        assertThat((result.data as LoginResponseDto).fcmToken).isEqualTo(fixtureInquirerFcmToken.value.value)
+        assertThat(result.data.userId).isEqualTo(fixtureInquirerId.value)
+        assertThat(result.data.userType).isEqualTo(Inquirer)
+        assertThat(result.data.fcmToken).isEqualTo(fixtureInquirerFcmToken.value.value)
 
         verify {
             userRepository.saveTokens(
@@ -80,9 +80,9 @@ internal class LoginTest : ChatFixtures() {
 
         assertThat(result.status).isEqualTo(Ok)
         assertThat((result.data as LoginResponseDto).jwt).isEqualTo("123")
-        assertThat((result.data as LoginResponseDto).userId).isEqualTo(fixtureImamId.value)
-        assertThat((result.data as LoginResponseDto).userType).isEqualTo(Imam)
-        assertThat((result.data as LoginResponseDto).fcmToken).isEqualTo(fixtureImamFcmToken.value.value)
+        assertThat(result.data.userId).isEqualTo(fixtureImamId.value)
+        assertThat(result.data.userType).isEqualTo(Imam)
+        assertThat(result.data.fcmToken).isEqualTo(fixtureImamFcmToken.value.value)
 
         verify {
             userRepository.saveTokens(

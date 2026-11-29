@@ -276,7 +276,6 @@ open class ChatFixtures {
         clock = clock,
     )
 
-    @Suppress("SpellCheckingInspection")
     val fixturePasswordHash =
         NonBlankString.of("\$2y\$12\$CvQSK0JEQkkJN0T2GXDcduyIoeROqxryB3FIbc26GsXN4zy3CqDSG") // password
 

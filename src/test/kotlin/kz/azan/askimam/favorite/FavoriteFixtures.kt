@@ -31,6 +31,6 @@ open class FavoriteFixtures : ChatFixtures() {
     )
 
     val sequenceOfFavoriteProjectionsFixture = listOfFavoritesFixture.map {
-        FavoriteProjection(it.id!!, it.chatId, Subject.from("Subject ${it.id?.value}"))
+        FavoriteProjection(it.id!!, it.chatId, Subject.from("Subject ${it.id.value}"))
     }.toVavrList()
 }
