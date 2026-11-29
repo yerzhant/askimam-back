@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:tc:mariadb:12.2:///testdb
+
+app:
+  jwt:
+    key: 012345678901234567890123456789AB
