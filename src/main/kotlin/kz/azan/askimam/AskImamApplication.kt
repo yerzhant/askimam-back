@@ -11,7 +11,7 @@ import java.time.Clock
 @EnableAsync
 @SpringBootApplication
 @EnableConfigurationProperties(AppProperties::class)
-class AskimamApplication {
+class AskImamApplication {
     @Bean
     fun clock(): Clock = Clock.systemDefaultZone()
 }
@@ -25,5 +25,5 @@ data class AppProperties(
 }
 
 fun main(args: Array<String>) {
-    runApplication<AskimamApplication>(*args)
+    runApplication<AskImamApplication>(*args)
 }

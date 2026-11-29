@@ -57,6 +57,9 @@ dependencies {
     implementation("com.auth0:java-jwt:4.6.2")
     implementation("io.vavr:vavr-kotlin:0.10.2")
     implementation("com.google.firebase:firebase-admin:9.12.0")
+
+    testImplementation("com.ninja-squad:springmockk:4.0.2")
+    testImplementation("com.tngtech.archunit:archunit-junit6:1.5.1")
 }
 
 kotlin {
