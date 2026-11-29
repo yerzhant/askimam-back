@@ -27,7 +27,7 @@ open class FavoriteFixtures : ChatFixtures() {
 
     val listOfFavoritesFixture = listOf(
         fixtureFavorite,
-        fixtureFavorite.copy(Favorite.Id(10)),
+        fixtureFavorite.copy(id = Favorite.Id(10)),
     )
 
     val sequenceOfFavoriteProjectionsFixture = listOfFavoritesFixture.map {

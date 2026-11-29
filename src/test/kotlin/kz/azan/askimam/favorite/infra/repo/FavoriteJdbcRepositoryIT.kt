@@ -11,7 +11,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.data.TemporalUnitWithinOffset
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import org.springframework.data.relational.core.conversion.DbActionExecutionException
+import org.springframework.dao.DuplicateKeyException
 import org.springframework.test.context.jdbc.Sql
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
@@ -98,7 +98,7 @@ class FavoriteJdbcRepositoryIT(
 
     @Test
     internal fun `should not add a duplicate favorite`() {
-        assertThrows<DbActionExecutionException> {
+        assertThrows<DuplicateKeyException> {
             dao.save(FavoriteRow(null, 2, 1, LocalDateTime.now()))
         }
 

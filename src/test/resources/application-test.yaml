@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:db1;MODE=MySQL;CASE_INSENSITIVE_IDENTIFIERS=TRUE;NON_KEYWORDS=VALUE
+    url: jdbc:h2:mem:db1;MODE=MariaDB;CASE_INSENSITIVE_IDENTIFIERS=TRUE;NON_KEYWORDS=VALUE
 #    url: jdbc:h2:mem:db1;MODE=MySQL;DATABASE_TO_LOWER=TRUE
     username: sa
     password: sa

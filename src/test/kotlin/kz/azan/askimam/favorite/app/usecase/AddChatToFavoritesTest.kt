@@ -14,7 +14,7 @@ internal class AddChatToFavoritesTest : FavoriteFixtures() {
     internal fun `should add a favorite`() {
         fixtureClock()
         every { getCurrentUser() } returns some(fixtureInquirer)
-        every { favoriteRepository.add(fixtureFavorite.copy(null)) } returns none()
+        every { favoriteRepository.add(fixtureFavorite.copy(id = null)) } returns none()
 
         assertThat(AddChatToFavorites(clock, getCurrentUser, favoriteRepository)(fixtureChatId1).isEmpty).isTrue
     }
@@ -23,7 +23,7 @@ internal class AddChatToFavoritesTest : FavoriteFixtures() {
     internal fun `should not add a favorite`() {
         fixtureClock()
         every { getCurrentUser() } returns some(fixtureInquirer)
-        every { favoriteRepository.add(fixtureFavorite.copy(null)) } returns some(Declination.withReason("boom!"))
+        every { favoriteRepository.add(fixtureFavorite.copy(id = null)) } returns some(Declination.withReason("boom!"))
 
         assertThat(AddChatToFavorites(clock, getCurrentUser, favoriteRepository)(fixtureChatId1)).isEqualTo(
             some(Declination.withReason("boom!"))

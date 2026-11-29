@@ -1,6 +1,5 @@
 package kz.azan.askimam.chat
 
-import com.ninjasquad.springmockk.MockkBean
 import io.mockk.every
 import io.mockk.mockk
 import io.vavr.control.Either
@@ -18,7 +17,6 @@ import kz.azan.askimam.chat.domain.model.Subject
 import kz.azan.askimam.chat.domain.repo.ChatRepository
 import kz.azan.askimam.common.type.NonBlankString
 import kz.azan.askimam.event.domain.service.EventPublisher
-import kz.azan.askimam.event.infra.service.FcmService
 import kz.azan.askimam.favorite.app.usecase.GetMyFavorites
 import kz.azan.askimam.user.domain.model.User
 import kz.azan.askimam.user.domain.repo.UserRepository
@@ -27,9 +25,6 @@ import java.time.*
 import java.time.format.DateTimeFormatter
 
 open class ChatFixtures {
-
-    @MockkBean
-    lateinit var fcmService: FcmService
 
     val eventPublisher = mockk<EventPublisher>()
     val getCurrentUser = mockk<GetCurrentUser>()
@@ -239,45 +234,45 @@ open class ChatFixtures {
         )
     }
 
-    fun fixtureSavedMessage(
-        id: Message.Id = fixtureMessageId1,
-        text: NonBlankString = fixtureMessage,
-        userId: User.Id = fixtureInquirerId,
-        userType: User.Type = fixtureInquirer.type,
-        createdAt: LocalDateTime = timeAfter(0),
-        updatedAt: LocalDateTime? = null,
-    ) =
-        Message.restore(
-            id = id,
-            type = Text,
-            text = text,
+//    fun fixtureSavedMessage(
+//        id: Message.Id = fixtureMessageId1,
+//        text: NonBlankString = fixtureMessage,
+//        userId: User.Id = fixtureInquirerId,
+//        userType: User.Type = fixtureInquirer.type,
+//        createdAt: LocalDateTime = timeAfter(0),
+//        updatedAt: LocalDateTime? = null,
+//    ) =
+//        Message.restore(
+//            id = id,
+//            type = Text,
+//            text = text,
+//
+//            authorId = userId,
+//            authorType = userType,
+//
+//            createdAt = createdAt,
+//            updatedAt = updatedAt,
+//
+//            clock = clock,
+//        )
 
-            authorId = userId,
-            authorType = userType,
-
-            createdAt = createdAt,
-            updatedAt = updatedAt,
-
-            clock = clock,
-        )
-
-    fun fixtureSavedAudioMessage() = Message.restore(
-        id = fixtureMessageId2,
-        type = Audio,
-        text = fixtureAudioText,
-        audio = fixtureAudio,
-        duration = fixtureAudioDuration,
-
-        authorId = fixtureImamId,
-        authorType = fixtureImam.type,
-
-        createdAt = timeAfter(0),
-
-        clock = clock,
-    )
+//    fun fixtureSavedAudioMessage() = Message.restore(
+//        id = fixtureMessageId2,
+//        type = Audio,
+//        text = fixtureAudioText,
+//        audio = fixtureAudio,
+//        duration = fixtureAudioDuration,
+//
+//        authorId = fixtureImamId,
+//        authorType = fixtureImam.type,
+//
+//        createdAt = timeAfter(0),
+//
+//        clock = clock,
+//    )
 
     val fixturePasswordHash =
-        NonBlankString.of("\$2y\$12\$CvQSK0JEQkkJN0T2GXDcduyIoeROqxryB3FIbc26GsXN4zy3CqDSG") // password
+        NonBlankString.of($$"$2y$12$CvQSK0JEQkkJN0T2GXDcduyIoeROqxryB3FIbc26GsXN4zy3CqDSG") // password
 
     val fixtureImam = User(User.Id(1), User.Type.Imam, NonBlankString.of("Imam"), fixturePasswordHash)
     val fixtureImamId = fixtureImam.id

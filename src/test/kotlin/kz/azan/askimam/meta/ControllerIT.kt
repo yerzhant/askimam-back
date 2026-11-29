@@ -1,6 +1,5 @@
 package kz.azan.askimam.meta
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import kz.azan.askimam.favorite.FavoriteFixtures
 import kz.azan.askimam.user.infra.dao.UserDao
 import org.junit.jupiter.api.AfterEach
@@ -12,6 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.test.context.TestConstructor
 import org.springframework.test.context.TestConstructor.AutowireMode.ALL
 import org.springframework.test.web.servlet.MockMvc
+import tools.jackson.databind.json.JsonMapper
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -28,7 +28,7 @@ class ControllerIT : FavoriteFixtures() {
     protected lateinit var mvc: MockMvc
 
     @Autowired
-    protected lateinit var objectMapper: ObjectMapper
+    protected lateinit var jsonMapper: JsonMapper
 
     @BeforeEach
     fun setUp() {
