@@ -12,10 +12,6 @@ import java.time.Clock
 @SpringBootApplication
 @EnableConfigurationProperties(AppProperties::class)
 class AskimamApplication {
-//	@Bean
-//	fun restTemplate(appProperties: AppProperties, restTemplateBuilder: RestTemplateBuilder): RestTemplate =
-//		restTemplateBuilder.rootUri(appProperties.searchUrl).build()
-
     @Bean
     fun clock(): Clock = Clock.systemDefaultZone()
 }
