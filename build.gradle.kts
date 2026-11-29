@@ -4,7 +4,7 @@ plugins {
     kotlin("plugin.spring") version "2.4.21"
     id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
-    id("org.graalvm.buildtools.native") version "1.1.18"
+//    id("org.graalvm.buildtools.native") version "1.1.18"
 }
 
 group = "kz.azan"
@@ -46,6 +46,10 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testRuntimeOnly("com.h2database:h2")
     testImplementation(kotlin("test"))
+
+    implementation("com.auth0:java-jwt:4.6.2")
+    implementation("io.vavr:vavr-kotlin:0.10.2")
+    implementation("com.google.firebase:firebase-admin:9.12.0")
 }
 
 kotlin {
