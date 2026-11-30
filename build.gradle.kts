@@ -73,3 +73,16 @@ kotlin {
 tasks.withType<Test> {
     useJUnitPlatform()
 }
+
+tasks.bootBuildImage {
+    docker {
+        publish = true
+        val regUrl = System.getenv("REG_URL")
+        imageName = "$regUrl/${project.name}:${version}"
+
+        publishRegistry {
+            username = System.getenv("REG_USERNAME")
+            password = System.getenv("REG_PASSWORD")
+        }
+    }
+}
