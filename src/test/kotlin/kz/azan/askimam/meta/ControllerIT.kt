@@ -1,5 +1,6 @@
 package kz.azan.askimam.meta
 
+import kz.azan.askimam.TestcontainersConfiguration
 import kz.azan.askimam.favorite.FavoriteFixtures
 import kz.azan.askimam.user.infra.dao.UserDao
 import org.junit.jupiter.api.AfterEach
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
+import org.springframework.context.annotation.Import
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.test.context.TestConstructor
 import org.springframework.test.context.TestConstructor.AutowireMode.ALL
@@ -16,6 +18,7 @@ import tools.jackson.databind.json.JsonMapper
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestConstructor(autowireMode = ALL)
+@Import(TestcontainersConfiguration::class)
 class ControllerIT : FavoriteFixtures() {
 
     @Autowired

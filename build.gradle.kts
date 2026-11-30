@@ -52,7 +52,7 @@ dependencies {
     testImplementation(kotlin("test"))
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testRuntimeOnly("com.h2database:h2")
+//    testRuntimeOnly("com.h2database:h2")
 
     compileOnly("org.jetbrains:annotations:24.1.0")
 
