@@ -78,7 +78,7 @@ tasks.bootBuildImage {
     docker {
         publish = true
         val regUrl = System.getenv("REG_URL")
-        imageName = "$regUrl/${project.name}:${version}"
+        imageName = "$regUrl/askimam-back:${version}"
 
         publishRegistry {
             username = System.getenv("REG_USERNAME")
